@@ -32,7 +32,12 @@ module ocp-ocs-optical-switch-port {
      This revision should be considered to be a strawman for further discussion
      within the OCP OCS Subproject.";
 
-  oc-ext:openconfig-version "0.8.1";
+  oc-ext:openconfig-version "0.8.2";
+
+  revision "2026-12-01" {
+    description "Changed optical power nodes from leaf to container (fixed an error in previous revision)";
+    reference "0.8.2";
+  }
 
   revision "2026-11-11" {
     description "Changed optical power leaf types to oc-types:avg-min-max-instant-stats-precision2-dBm";
@@ -105,11 +110,11 @@ module ocp-ocs-optical-switch-port {
       type ocp-ocs-port-status-enum;
       description "Current status of the port.";
     }
-    leaf input-optical-power {
+    container input-optical-power {
       description "Optical power measured at the input of this port.";
       uses oc-types:avg-min-max-instant-stats-precision2-dBm;
     }
-    leaf output-optical-power {
+    container output-optical-power {
       description "Optical power measured at the output of this port.";
       uses oc-types:avg-min-max-instant-stats-precision2-dBm;
     }
